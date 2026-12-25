@@ -1,7 +1,5 @@
 {{ define "main" }}
-    {{ $pages := where .Site.RegularPages "Type" "in" .Site.Params.mainSections }}
-    {{ $filtered := where $pages "Params.hidden" "!=" true }}
-    {{ $pag := .Paginate $filtered }}
+    {{ $pag := partial "data/home-paginator" . }}
     {{ if eq $pag.PageNumber 1 }}
     <section class="home-intro" aria-labelledby="intro-title">
         <p class="eyebrow">LEARN · BUILD · SHARE</p>
@@ -9,10 +7,13 @@
         <div class="intro-links">
             <a class="primary-link" href="{{ "archives/" | relURL }}">浏览全部文章 <span aria-hidden="true">↗</span></a>
         </div>
-        <div class="intro-stats">{{ len $filtered }} 篇笔记 <span aria-hidden="true">/</span> {{ len .Site.Taxonomies.categories }} 个主题 <span aria-hidden="true">/</span> 持续学习中</div>
+        <div class="intro-stats">{{ $pag.TotalNumberOfElements }} 篇笔记 <span aria-hidden="true">/</span> {{ len .Site.Taxonomies.categories }} 个主题 <span aria-hidden="true">/</span> 持续学习中</div>
     </section>
     {{ end }}
-    <div class="section-heading"><h2>学习笔记</h2><span>按发布时间排序{{ if gt $pag.PageNumber 1 }} · 第 {{ $pag.PageNumber }} 页{{ end }}</span></div>
+    <div class="section-heading">
+        <h2>学习笔记</h2>
+        <span>{{ if where $pag.Pages "Params.pinned" true }}置顶优先 · {{ end }}按发布时间排序{{ if gt $pag.PageNumber 1 }} · 第 {{ $pag.PageNumber }} 页{{ end }}</span>
+    </div>
     <section class="article-list" aria-label="文章列表">
         {{ range $pag.Pages }}{{ partial "article-list/default" . }}{{ end }}
     </section>

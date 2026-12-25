@@ -1,0 +1,16 @@
+{{- $title := .Title -}}
+{{- if .IsHome -}}
+    {{- $pag := partial "data/home-paginator" . -}}
+    {{- $title = .Site.Title -}}
+    {{- if $pag.HasPrev -}}
+        {{- $title = printf "%s - %s" $pag $title -}}
+    {{- end -}}
+{{- else if eq .Kind "term" -}}
+    {{- $pag := .Paginate (where .Pages "Params.hidden" "!=" true) -}}
+    {{- $title = printf "%s: %s" (title .Data.Singular) $title -}}
+    {{- if $pag.HasPrev -}}
+        {{- $title = printf "%s - %s" $title $pag -}}
+    {{- end -}}
+    {{- $title = printf "%s - %s" $title .Site.Title -}}
+{{- end -}}
+{{- return $title -}}

@@ -1,6 +1,10 @@
 <div class="article-details">
-    {{ if .Params.categories }}
+    {{ $pinned := and page.IsHome (eq .Params.pinned true) }}
+    {{ if or $pinned .Params.categories }}
     <header class="article-category">
+        {{ if $pinned }}
+            <span class="article-pin">{{ partial "helper/icon" "pin" }}置顶</span>
+        {{ end }}
         {{ range (.GetTerms "categories") }}
             <a href="{{ .RelPermalink }}" {{ with .Params.style }}style="background-color: {{ .background }}; color: {{ .color }};"{{ end }}>
                 {{ .LinkTitle }}

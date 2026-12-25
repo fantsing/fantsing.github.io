@@ -75,6 +75,18 @@ a, button, input, summary { -webkit-tap-highlight-color: transparent; }
 .template-archives .subsection-list .article-details { width: 100%; align-items: center; justify-content: center; text-align: center; }
 .template-archives .subsection-list .article-title { margin: 0; }
 .article-list article .article-category a, .article-category a { background: var(--surface-tint) !important; color: var(--accent-color) !important; font-size: 1.2rem; padding: 6px 10px; border-radius: 6px; }
+.article-pin {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 6px 10px;
+    border-radius: 6px;
+    background: var(--accent-color);
+    color: var(--accent-color-text);
+    font-size: 1.2rem;
+    font-weight: 600;
+    white-space: nowrap;
+}
 .article-time > div { gap: 7px; }
 .article-time time { font-size: 1.25rem; }
 .widget-icon { display: none; }

@@ -28,6 +28,7 @@ python scripts/check_site.py public
 title = '文章标题'
 slug = 'unique-post-slug'
 date = '2026-10-22T10:00:00+08:00'
+pinned = false
 description = '一两句话说明文章内容。'
 categories = ['计算机视觉']
 tags = ['CNN']
@@ -39,6 +40,12 @@ tags = ['CNN']
 静态图片放在 `static/images/`，Markdown 中用 `/images/文件名.png` 引用，**不要写 `../../../static/`**。建议使用不含空格和百分号的文件名。文章目录中的图片也可以使用 Hugo page bundle 相对路径。
 
 行内公式使用 `$...$` 或 `\(...\)`，独立公式使用 `$$...$$` 或 `\[...\]`。代码使用 Markdown 围栏，并注明语言。
+
+### 首页置顶
+
+在文章开头的 `+++` 之间设置 `pinned = true`，保存并发布后，文章就会排在首页「学习笔记」列表前面，分类旁显示「置顶」。如果文章以 `---` 开头，使用 `pinned: true`。改为 `false` 或删除这一行即可取消置顶。
+
+可以同时置顶多篇文章。置顶文章和普通文章各自按发布时间从新到旧排列，每篇只出现一次。归档、分类、标签和搜索的顺序不受影响。
 
 ## 发布
 
